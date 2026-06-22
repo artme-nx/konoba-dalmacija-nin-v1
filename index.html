@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Konoba Dalmacija — Nin | Tradicionalna dalmatinska konoba</title>
+<meta name="description" content="Konoba Dalmacija u Ninu — kamen, sol i more. Tradicionalna dalmatinska kuhinja od 2006.: ninjski šokol, svježa riba, janjetina i domaći pršut u najstarijem hrvatskom kraljevskom gradu." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F1E6;          /* pergament */
+  --terra:#B5784A;       /* terrakota */
+  --salt:#C9C4B8;        /* salt-grey */
+  --salt-deep:#9C958698; /* salt deep */
+  --olive:#5B6B3A;       /* maslinova */
+  --charcoal:#2B2722;    /* ugljen */
+  --mid:#8C7F72;         /* topla siva */
+  --line:#D8D0BF;
+  --font-d:'Cormorant Garamond',Georgia,serif;
+  --font-b:'DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--charcoal);
+  font-family:var(--font-b);font-weight:400;font-size:17px;line-height:1.7;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+/* subtle grain */
+body::before{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+h1,h2,h3{font-family:var(--font-d);font-weight:500;line-height:1.06;letter-spacing:.005em}
+.eyebrow{font-family:var(--font-b);text-transform:uppercase;font-size:11px;letter-spacing:.24em;color:var(--terra);font-weight:500}
+.serif-it{font-family:var(--font-d);font-style:italic;font-weight:400}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s ease,box-shadow .4s ease,padding .4s ease;padding:22px 0}
+header.scrolled{background:rgba(245,241,230,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--font-d);font-size:22px;font-weight:600;letter-spacing:.04em;line-height:1}
+.brand small{display:block;font-family:var(--font-b);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--mid);font-weight:500;margin-top:3px}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--charcoal);position:relative;padding:4px 0;opacity:.85}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--terra);transition:width .35s ease}
+.nav-links a:hover{opacity:1}.nav-links a:hover::after{width:100%}
+.btn-res{font-family:var(--font-b);font-size:12px;letter-spacing:.13em;text-transform:uppercase;background:var(--terra);color:var(--bg);padding:13px 24px;border:none;cursor:pointer;transition:background .3s ease,transform .3s ease;white-space:nowrap}
+.btn-res:hover{background:var(--charcoal);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:26px;height:1.6px;background:var(--charcoal);transition:.3s}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:120%;object-fit:cover;filter:saturate(.92) contrast(1.04)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,12,.74) 0%,rgba(20,16,12,.18) 45%,rgba(20,16,12,.30) 100%)}
+.hero-inner{position:relative;z-index:3;padding-bottom:clamp(56px,11vh,120px);color:var(--bg)}
+.hero .eyebrow{color:#E8C9A8}
+.hero h1{font-size:clamp(52px,9vw,108px);color:#FBF7EC;font-weight:500;margin:18px 0 0;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero .tag{font-family:var(--font-d);font-style:italic;font-weight:400;font-size:clamp(20px,3vw,30px);color:#F0E4D2;max-width:640px;margin-top:22px;line-height:1.4}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;color:#F0E4D2;font-size:10px;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.85}
+.scroll-cue .ln{width:1px;height:42px;background:#F0E4D2;animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.3);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding:clamp(80px,13vh,150px) 0}
+.reveal{opacity:0;transform:translateY(26px)}
+
+/* divider */
+.divider{display:flex;align-items:center;justify-content:center;gap:20px;padding:14px 0;color:var(--salt-deep)}
+.divider .ln{height:1px;width:min(120px,18vw);background:var(--line)}
+.divider svg{width:46px;height:auto;color:var(--olive);flex:none}
+
+/* MANIFEST */
+.manifest{text-align:center}
+.manifest p{font-family:var(--font-d);font-size:clamp(24px,3.4vw,38px);line-height:1.4;max-width:760px;margin:26px auto 0;color:var(--charcoal);font-weight:400}
+.manifest p .em{color:var(--terra);font-style:italic}
+
+/* MENU */
+.menu-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:48px}
+.menu-head h2{font-size:clamp(34px,5vw,60px)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,7vw,96px)}
+.m-col h3{font-family:var(--font-d);font-style:italic;font-weight:500;font-size:22px;color:var(--olive);margin:38px 0 8px;letter-spacing:.01em}
+.m-col h3:first-child{margin-top:0}
+.m-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.m-item .nm{font-family:var(--font-d);font-size:23px;font-weight:500;letter-spacing:.01em}
+.m-item .ds{font-size:14.5px;color:var(--mid);margin-top:4px;line-height:1.55}
+.menu-note{margin-top:40px;font-size:14px;color:var(--mid);font-style:italic;font-family:var(--font-d)}
+
+/* PRIČA split */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,84px);align-items:center}
+.story-img{position:relative;overflow:hidden}
+.story-img img{width:100%;height:100%;object-fit:cover;min-height:440px;filter:sepia(.22) contrast(1.05) saturate(.9)}
+.story-txt h2{font-size:clamp(32px,4.6vw,56px);margin:16px 0 22px}
+.story-txt p{color:#4a4239;margin-bottom:18px;max-width:520px}
+.story-txt p .em{color:var(--terra);font-family:var(--font-d);font-style:italic;font-size:1.08em}
+.sign{font-family:var(--font-d);font-style:italic;font-size:24px;color:var(--olive);margin-top:14px}
+
+/* GALLERY */
+.gal-head{text-align:center;margin-bottom:46px}
+.gal-head h2{font-size:clamp(32px,4.6vw,56px);margin-top:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.gallery figure{position:relative;overflow:hidden;cursor:default}
+.gallery img{width:100%;height:100%;object-fit:cover;filter:sepia(.28) contrast(1.05) saturate(.88);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.gallery figure:hover img{transform:scale(1.05);filter:sepia(.12) contrast(1.06) saturate(1)}
+.gallery figcaption{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(to top,rgba(20,16,12,.6),transparent 55%);color:#F0E4D2;font-family:var(--font-d);font-style:italic;font-size:15px;opacity:0;transition:opacity .45s ease}
+.gallery figure:hover figcaption{opacity:1}
+.g-tall{grid-row:span 2}.g-wide{grid-column:span 2}
+
+/* INFO */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,72px);align-items:start}
+.info h2{font-size:clamp(30px,4.4vw,52px);margin:14px 0 26px}
+.info-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.info-row .k{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--terra);min-width:120px;font-weight:500}
+.info-row .v{font-size:16px;color:#4a4239}
+.info-row .v a{border-bottom:1px solid var(--line)}
+.map-wrap{position:relative;overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--salt)}
+.map-wrap iframe{width:100%;height:100%;min-height:360px;border:0;filter:sepia(.12) saturate(.9)}
+
+/* CTA band */
+.cta{background:var(--charcoal);color:var(--bg);text-align:center}
+.cta h2{font-size:clamp(34px,5.5vw,64px);color:#FBF7EC;margin-bottom:10px}
+.cta p{color:#cbbfae;max-width:520px;margin:0 auto 30px;font-family:var(--font-d);font-style:italic;font-size:21px}
+.cta .btn-res{padding:16px 38px;font-size:13px}
+.cta .divider .ln{background:#4a4239}.cta .divider{color:#8c7f72}.cta .divider svg{color:var(--terra)}
+
+/* FOOTER */
+footer{background:#221E1A;color:#bdb09c;padding:64px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:46px}
+.foot-brand{font-family:var(--font-d);font-size:26px;color:#F0E4D2;font-weight:600}
+.foot-brand small{display:block;font-family:var(--font-b);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:#8c7f72;margin-top:6px}
+footer h4{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--terra);margin-bottom:16px;font-weight:500;font-family:var(--font-b)}
+footer p,footer a{font-size:14.5px;line-height:1.9;color:#bdb09c}
+footer a:hover{color:#F0E4D2}
+.foot-bot{border-top:1px solid #36302a;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#8c7f72}
+
+/* RESERVE PANEL */
+.panel-bg{position:fixed;inset:0;background:rgba(20,16,12,.5);z-index:998;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.panel-bg.open{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100vh;width:min(440px,100vw);background:var(--bg);z-index:999;transform:translateX(100%);transition:transform .5s cubic-bezier(.6,0,.2,1);overflow-y:auto;padding:clamp(30px,5vw,48px);box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.panel.open{transform:translateX(0)}
+.panel h3{font-size:34px;margin-bottom:6px}
+.panel .sub{color:var(--mid);font-style:italic;font-family:var(--font-d);font-size:18px;margin-bottom:28px}
+.panel label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--terra);margin:18px 0 7px;font-weight:500}
+.panel input,.panel select,.panel textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;font-family:var(--font-b);font-size:15px;color:var(--charcoal);border-radius:0}
+.panel textarea{resize:vertical;min-height:80px}
+.panel .btn-res{width:100%;margin-top:26px;padding:15px;justify-content:center}
+.panel-close{position:absolute;top:22px;right:24px;background:none;border:none;font-size:26px;cursor:pointer;color:var(--charcoal);line-height:1}
+.panel .ph{margin-top:24px;font-size:14px;color:var(--mid);text-align:center}
+.panel .ph a{color:var(--terra);font-weight:500}
+
+@media(max-width:880px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .menu-grid,.story,.info,.foot-grid{grid-template-columns:1fr}
+  .story{gap:30px}.story-img img{min-height:300px}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .g-wide{grid-column:span 2}
+  .foot-grid{gap:30px}
+  header .btn-res{padding:11px 16px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important}
+  .scroll-cue .ln{animation:none}
+  *{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">Konoba Dalmacija<small>Nin · od 2006.</small></a>
+    <ul class="nav-links">
+      <li><a href="#manifest">Konoba</a></li>
+      <li><a href="#menu">Jelovnik</a></li>
+      <li><a href="#prica">Naša priča</a></li>
+      <li><a href="#galerija">Galerija</a></li>
+      <li><a href="#info">Kontakt</a></li>
+    </ul>
+    <button class="btn-res" data-open-res>Rezerviraj stol</button>
+    <button class="burger" id="burger" aria-label="Izbornik"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80" alt="Topla atmosfera dalmatinske konobe pri zlatnom satu" fetchpriority="high"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow reveal">Nin · najstariji hrvatski kraljevski grad</span>
+    <h1 class="reveal">Konoba<br>Dalmacija</h1>
+    <p class="tag reveal">Kamen, sol i more. Riba s pučine, janjetina s krša, šokol iz ninske soli — sve ostalo je priča koju vam pričamo za stolom.</p>
+  </div>
+  <div class="scroll-cue"><span>Listaj</span><span class="ln"></span></div>
+</section>
+
+<!-- MANIFEST -->
+<section class="pad" id="manifest">
+  <div class="wrap manifest">
+    <div class="divider reveal">
+      <span class="ln"></span>
+      <svg viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M30 12c-7-9-22-9-29 0 7 9 22 9 29 0Z"/><path d="M30 12c7-9 22-9 29 0-7 9-22 9-29 0Z"/><circle cx="30" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+      <span class="ln"></span>
+    </div>
+    <span class="eyebrow reveal">Naš credo</span>
+    <p class="reveal">U Ninu, gdje more diše kroz lagunu a sol zri na suncu otkad pamti hrvatska povijest, kuhamo onako kako se ovdje oduvijek kuhalo — <span class="em">strpljivo, pošteno i s mirisom mora</span>. Dalmacija nije recept. Dalmacija je ono što ostane kad maknete sve suvišno.</p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="pad" id="menu" style="background:linear-gradient(180deg,transparent,#efe9da 18%,#efe9da 82%,transparent)">
+  <div class="wrap">
+    <div class="menu-head">
+      <div>
+        <span class="eyebrow reveal">Jelovnik</span>
+        <h2 class="reveal">S mora, s krša,<br>iz naše soli</h2>
+      </div>
+      <p class="serif-it reveal" style="font-size:19px;color:var(--mid);max-width:300px">Sezonski i svjež. Mijenja se s ulovom i godišnjim dobom.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="m-col">
+        <h3 class="reveal">Iz ninske soli</h3>
+        <div class="m-item reveal"><div class="nm">Ninjski šokol</div><div class="ds">Suhomesnata delicija ninske škrinje — vratina sušena u domaćoj soli, zaštićeni okus ovog kraja.</div></div>
+        <div class="m-item reveal"><div class="nm">Domaći pršut</div><div class="ds">Sušen na buri, narezan tanko, uz ovčji sir, masline i kapar iz lagune.</div></div>
+        <div class="m-item reveal"><div class="nm">Slane srdele s kruhom</div><div class="ds">Srdele zrele u soli, maslinovo ulje, peršin i topli domaći kruh ispod peke.</div></div>
+
+        <h3 class="reveal">S pučine</h3>
+        <div class="m-item reveal"><div class="nm">Riba na gradele</div><div class="ds">Dnevni ulov s ninskih ribara — orada, brancin ili škarpina, na žaru, blitva s krumpirom.</div></div>
+        <div class="m-item reveal"><div class="nm">Brodet od miješane ribe</div><div class="ds">Sporo kuhan u rajčici i bijelom vinu, s palentom — recept naše none.</div></div>
+        <div class="m-item reveal"><div class="nm">Crni rižot od sipe</div><div class="ds">Sipa iz lagune, domaća rajčica, kap pelinkovca i zrno soli više.</div></div>
+      </div>
+      <div class="m-col">
+        <h3 class="reveal">S krša i ognjišta</h3>
+        <div class="m-item reveal"><div class="nm">Janjetina ispod peke</div><div class="ds">Ravnokotarska janjetina, krumpir, ružmarin i bura — pečena na žaru, strpljivo, satima.</div></div>
+        <div class="m-item reveal"><div class="nm">Pašticada s njokima</div><div class="ds">Govedina marinirana tri dana u prošeku i začinima, domaći njoki.</div></div>
+        <div class="m-item reveal"><div class="nm">Janjeća jetrica na lešo</div><div class="ds">Stara dalmatinska delicija, maslinovo ulje, češnjak i list lovora.</div></div>
+
+        <h3 class="reveal">Domaće slatko</h3>
+        <div class="m-item reveal"><div class="nm">Rožata</div><div class="ds">Kremasti puding s karamelom i mirisom domaće limunove kore.</div></div>
+        <div class="m-item reveal"><div class="nm">Smokve u prošeku</div><div class="ds">Sušene smokve iz vrta, kuhane u prošeku, badem i malo meda.</div></div>
+        <div class="m-item reveal"><div class="nm">Fritule s lozom</div><div class="ds">Tople fritule s grožđicama i koricom naranče, šećer u prahu.</div></div>
+      </div>
+    </div>
+    <p class="menu-note reveal">Jelovnik se mijenja prema ulovu i sezoni. Za veće društvo i posebne želje — janjetinu ispod peke najavite dan ranije.</p>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider reveal">
+  <span class="ln"></span>
+  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13Z"/></svg>
+  <span class="ln"></span>
+</div></div>
+
+<!-- PRIČA -->
+<section class="pad" id="prica">
+  <div class="wrap story">
+    <div class="story-img reveal"><img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1100&q=80" alt="Stare kamene ulice mediteranskog grada"></div>
+    <div class="story-txt">
+      <span class="eyebrow reveal">Naša priča · od 2006.</span>
+      <h2 class="reveal">Rođeni iz soli<br>i kamena Nina</h2>
+      <p class="reveal">Nin je <span class="em">najstariji hrvatski kraljevski grad</span> — sićušni kameni otočić u plitkoj laguni, opasan zidinama, s crkvom Sv. Križa koju zovu najmanjom katedralom na svijetu. Tu se sol vadi rukom već stoljećima, jednako kao u doba hrvatskih knezova.</p>
+      <p class="reveal">Iz te soli i tog kamena rođena je naša konoba. Otvorili smo vrata 2006. s jednom mišlju: poslužiti Dalmaciju kakvu pamtimo — ribu koju su ujutro istovarili u luci, janjetinu s obližnjeg krša, šokol koji zri u našoj soli.</p>
+      <p class="reveal">Ne tjeramo modu. Tjeramo okus. <span class="em">S naše soli, s našega mora — na vaš stol.</span></p>
+      <p class="sign reveal">— Obitelj konobe Dalmacija, Nin</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad" id="galerija" style="background:linear-gradient(180deg,transparent,#efe9da 12%,#efe9da 88%,transparent)">
+  <div class="wrap">
+    <div class="gal-head">
+      <span class="eyebrow reveal">Galerija</span>
+      <h2 class="reveal">Mirisi, tekstura, svjetlo</h2>
+    </div>
+    <div class="gallery">
+      <figure class="g-tall reveal"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80" alt="Riba na gradelama"><figcaption>dim hrastove žeravice</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1542528180-a1208c5169a5?auto=format&fit=crop&w=700&q=80" alt="Pršut narezan tanko"><figcaption>sušen na buri</figcaption></figure>
+      <figure class="g-wide reveal"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=80" alt="Stol s dalmatinskim specijalitetima"><figcaption>topli kruh, maslinovo ulje, more</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=700&q=80" alt="Solana — sol koja zri na suncu"><figcaption>sol koja zri na suncu</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80" alt="Kamene zidine Nina"><figcaption>stari kamen, stari grad</figcaption></figure>
+      <figure class="g-wide reveal"><img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=1200&q=80" alt="Maslinovo ulje i začini"><figcaption>maslina i ružmarin</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=80" alt="More i obala kod Nina"><figcaption>plitka laguna, mirno more</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="pad" id="info">
+  <div class="wrap info">
+    <div>
+      <span class="eyebrow reveal">Dođite k nama</span>
+      <h2 class="reveal">Lokacija i<br>radno vrijeme</h2>
+      <div class="info-row reveal"><span class="k">Adresa</span><span class="v">Nin, Zadarska županija, Hrvatska</span></div>
+      <div class="info-row reveal"><span class="k">Telefon</span><span class="v"><a href="tel:+38523264163">+385 23 264 163</a></span></div>
+      <div class="info-row reveal"><span class="k">Radno vrijeme</span><span class="v">Pon – Ned: 11:00 – 23:00<br><span style="color:var(--mid);font-size:14px">Zimi po dogovoru — nazovite nas</span></span></div>
+      <div class="info-row reveal"><span class="k">Kuhinja</span><span class="v">Tradicionalna dalmatinska · svježa riba · janjetina ispod peke</span></div>
+      <div class="info-row reveal"><span class="k">Ocjena</span><span class="v">Google 4,6 ★ — hvala gostima na povjerenju</span></div>
+      <button class="btn-res reveal" data-open-res style="margin-top:30px">Rezerviraj stol</button>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe src="https://maps.google.com/maps?q=Konoba+Dalmacija+Nin&output=embed" loading="lazy" title="Karta — Konoba Dalmacija, Nin" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pad cta">
+  <div class="wrap">
+    <div class="divider reveal">
+      <span class="ln"></span>
+      <svg viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M30 12c-7-9-22-9-29 0 7 9 22 9 29 0Z"/><path d="M30 12c7-9 22-9 29 0-7 9-22 9-29 0Z"/><circle cx="30" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+      <span class="ln"></span>
+    </div>
+    <h2 class="reveal">Stol uz more vas čeka</h2>
+    <p class="reveal">Sjednite, natočimo vino s brda, donesemo ribu s pučine. Ostalo je priča.</p>
+    <button class="btn-res reveal" data-open-res>Rezerviraj stol</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Konoba Dalmacija<small>Nin · od 2006.</small></div>
+        <p style="margin-top:16px;max-width:320px">Tradicionalna dalmatinska konoba u najstarijem hrvatskom kraljevskom gradu. Kamen, sol i more — na vašem stolu.</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <p><a href="tel:+38523264163">+385 23 264 163</a></p>
+        <p>Nin, Zadarska županija</p>
+        <p>Hrvatska</p>
+      </div>
+      <div>
+        <h4>Radno vrijeme</h4>
+        <p>Ponedjeljak – Nedjelja</p>
+        <p>11:00 – 23:00</p>
+        <p style="color:#8c7f72">Zimi po dogovoru</p>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Konoba Dalmacija, Nin. Sva prava pridržana.</span>
+      <span>Google 4,6 ★ · Restorani i konobe</span>
+    </div>
+  </div>
+</footer>
+
+<!-- RESERVE PANEL -->
+<div class="panel-bg" data-close-res></div>
+<aside class="panel" id="resPanel" aria-hidden="true">
+  <button class="panel-close" data-close-res aria-label="Zatvori">×</button>
+  <h3>Rezervirajte stol</h3>
+  <p class="sub">Javite nam se — pripremit ćemo vam mjesto.</p>
+  <form onsubmit="return false">
+    <label>Ime i prezime</label><input type="text" placeholder="Vaše ime">
+    <label>Broj gostiju</label>
+    <select><option>1 – 2 osobe</option><option>3 – 4 osobe</option><option>5 – 6 osoba</option><option>7+ osoba</option></select>
+    <label>Datum i vrijeme</label><input type="text" placeholder="npr. petak, 20:00">
+    <label>Napomena</label><textarea placeholder="Janjetina ispod peke, alergije, posebne želje…"></textarea>
+    <button class="btn-res">Pošalji upit</button>
+  </form>
+  <p class="ph">Ili nas jednostavno nazovite:<br><a href="tel:+38523264163">+385 23 264 163</a></p>
+</aside>
+
+<!-- LIBS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Lenis snappy
+  if(!reduce && window.Lenis){
+    var lenis = new Lenis({lerp:0.2, wheelMultiplier:1, smoothWheel:true, syncTouch:false});
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    if(window.ScrollTrigger){ lenis.on('scroll', ScrollTrigger.update); }
+    document.querySelectorAll('.nav-links a, .scroll-cue').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var href=a.getAttribute('href');
+        if(href && href.startsWith('#') && href.length>1){ e.preventDefault(); lenis.scrollTo(href,{offset:-70}); }
+      });
+    });
+  }
+
+  // header scrolled
+  var hdr=document.getElementById('hdr');
+  function onScroll(){ if(window.scrollY>60) hdr.classList.add('scrolled'); else hdr.classList.remove('scrolled'); }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  // reveals
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    if(!reduce){
+      // hero on load
+      gsap.to('.hero .reveal',{opacity:1,y:0,duration:1.1,stagger:0.13,ease:'power3.out',delay:0.15});
+      gsap.fromTo('.hero-img img',{scale:1.06},{scale:1,duration:2.2,ease:'power2.out'});
+      // hero parallax
+      gsap.to('.hero-img img',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+      // section reveals
+      gsap.utils.toArray('section:not(.hero) .reveal').forEach(function(el){
+        gsap.to(el,{opacity:1,y:0,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+      });
+      // story image gentle parallax
+      gsap.to('.story-img img',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.story',start:'top bottom',end:'bottom top',scrub:1}});
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1;el.style.transform='none';});
+    }
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1;el.style.transform='none';});
+  }
+
+  // reserve panel
+  var panel=document.getElementById('resPanel'), pbg=document.querySelector('.panel-bg');
+  function openP(){panel.classList.add('open');pbg.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+  function closeP(){panel.classList.remove('open');pbg.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+  document.querySelectorAll('[data-open-res]').forEach(function(b){b.addEventListener('click',openP);});
+  document.querySelectorAll('[data-close-res]').forEach(function(b){b.addEventListener('click',closeP);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeP();});
+
+  // burger -> simple scroll to menu / open nav (mobile: jump to sections list via panel-less anchor)
+  var burger=document.getElementById('burger');
+  if(burger){burger.addEventListener('click',function(){var m=document.getElementById('menu');if(m)m.scrollIntoView({behavior:'smooth'});});}
+})();
+</script>
+</body>
+</html>
